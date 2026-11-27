@@ -5,10 +5,9 @@ import Footer from "../components/Footer.astro";
 interface Props {
     title: string;
     description?: string;
-    wide?: boolean;
 }
 
-const { title, description, wide } = Astro.props;
+const { title, description } = Astro.props;
 ---
 
 <!doctype html>
@@ -24,7 +23,7 @@ const { title, description, wide } = Astro.props;
     </head>
     <body>
         <Header />
-        <main class={wide ? "wide" : undefined}>
+        <main>
             <slot />
         </main>
         <Footer />
@@ -38,6 +37,7 @@ const { title, description, wide } = Astro.props;
         --gray-dark: 34, 41, 57;
         --blue: 39, 152, 245;
         --frame: 21px;
+        --content: 65rem;
     }
 
     *,
@@ -111,13 +111,9 @@ const { title, description, wide } = Astro.props;
     main {
         flex: 1;
         width: 100%;
-        max-width: 65ch;
+        max-width: var(--content);
         margin: 0 auto;
         padding: 2rem 1rem;
-    }
-
-    main.wide {
-        max-width: 60rem;
     }
 
     a {

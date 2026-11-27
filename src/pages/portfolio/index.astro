@@ -9,7 +9,7 @@ const projects = (await getCollection("projects"))
     .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
 
-<Layout title="Portfolio" wide>
+<Layout title="Portfolio">
     <h1>Portfolio</h1>
     <ul class="grid">
         {
