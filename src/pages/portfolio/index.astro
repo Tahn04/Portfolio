@@ -1,0 +1,70 @@
+---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import { heroImage } from "../../lib/projects";
+
+const projects = (await getCollection("projects"))
+    .filter((project) => import.meta.env.DEV || !project.data.draft)
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<Layout title="Portfolio" wide>
+    <h1>Portfolio</h1>
+    <ul class="grid">
+        {
+            projects.map((project) => {
+                const image = heroImage(project.body);
+                return (
+                    <li>
+                        <a href={`/portfolio/${project.id}/`}>
+                            {image && (
+                                <Image
+                                    src={image}
+                                    alt=""
+                                    layout="none"
+                                    widths={[400, 800]}
+                                    sizes="(max-width: 640px) 100vw, 50vw"
+                                />
+                            )}
+                            <h2>{project.data.title}</h2>
+                        </a>
+                    </li>
+                );
+            })
+        }
+    </ul>
+</Layout>
+
+<style>
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .grid a {
+        text-decoration: none;
+    }
+
+    .grid :global(img) {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+    }
+
+    .grid h2 {
+        margin: 0.5rem 0 0;
+        font-size: 1rem;
+    }
+
+    @media (max-width: 640px) {
+        .grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
