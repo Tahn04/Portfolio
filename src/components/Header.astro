@@ -1,0 +1,53 @@
+---
+const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
+
+const links = [
+    { href: "/", label: "Home" },
+    { href: "/about", label: "About" },
+    { href: "/portfolio", label: "Portfolio" },
+];
+---
+
+<header>
+    <nav>
+        {links.map((link) => (
+            <a
+                href={link.href}
+                aria-current={path === link.href ? "page" : undefined}
+            >
+                {link.label}
+            </a>
+        ))}
+    </nav>
+</header>
+
+<style>
+    header {
+        border-bottom: 1px solid rgba(var(--black), 1);
+    }
+
+    nav {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+        font-size: 1.25rem;
+        max-width: 65ch;
+        margin: 0 auto;
+        padding: 1.25rem 1rem;
+    }
+
+    a {
+        color: rgb(var(--black));
+        text-decoration: none;
+    }
+
+    a:hover {
+        color: rgb(var(--blue));
+    }
+
+    a[aria-current="page"] {
+        color: rgb(var(--blue));
+        text-decoration: underline;
+        text-underline-offset: 0.35em;
+    }
+</style>
