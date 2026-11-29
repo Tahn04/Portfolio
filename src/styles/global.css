@@ -4,7 +4,7 @@
     --text: 229, 233, 240;
     --muted: 166, 177, 198;
     --surface: 34, 41, 57;
-    --blue: 110, 187, 255;
+    --blue: 65, 108, 238;
     --frame: 21px;
     --content: 65rem;
 }
@@ -30,6 +30,7 @@ body {
     overflow-wrap: break-word;
     color: rgb(var(--text));
     background-color: rgb(var(--black));
+    font-family: "Lato", sans-serif;
     font-size: 20px;
     line-height: 1.7;
 }
@@ -97,6 +98,12 @@ h6 {
     margin: 0 0 0.5rem 0;
     color: rgb(var(--heading));
     line-height: 1.2;
+}
+
+h1,
+h2,
+h3 {
+    font-family: "EB Garamond", serif;
 }
 
 h1 {
