@@ -1,0 +1,220 @@
+:root {
+    --black: 0, 0, 0;
+    --gray: 96, 115, 159;
+    --gray-dark: 34, 41, 57;
+    --gray-light: 229, 233, 240;
+    --blue: 39, 152, 245;
+    --frame: 21px;
+    --content: 65rem;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    position: relative;
+}
+
+body {
+    margin: 0;
+    padding: var(--frame);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    color: rgb(var(--gray-dark));
+    background-color: #fff;
+    font-size: 20px;
+    line-height: 1.7;
+}
+
+/* 21px tiled noise frame wrapping the document edges */
+html::before,
+html::after,
+body::before,
+body::after {
+    content: "";
+    position: absolute;
+    background-image: url("../assets/blue_noise.png");
+    background-size: auto;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 100;
+}
+
+body::before,
+body::after {
+    left: 0;
+    right: 0;
+    height: var(--frame);
+    background-repeat: repeat-x;
+}
+
+html::before,
+html::after {
+    top: 0;
+    bottom: 0;
+    width: var(--frame);
+    background-repeat: repeat-y;
+}
+
+body::before {
+    top: 0;
+}
+
+body::after {
+    bottom: 0;
+}
+
+html::before {
+    left: 0;
+}
+
+html::after {
+    right: 0;
+}
+
+main {
+    flex: 1;
+    width: 100%;
+    max-width: var(--content);
+    margin: 0 auto;
+    padding: 3em 1em;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin: 0 0 0.5rem 0;
+    color: rgb(var(--black));
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: 2.441em;
+}
+
+h2 {
+    font-size: 1.953em;
+}
+
+h3 {
+    font-size: 1.563em;
+}
+
+h4 {
+    font-size: 1.25em;
+}
+
+h5 {
+    font-size: 1.15em;
+}
+
+strong,
+b {
+    font-weight: 700;
+}
+
+a {
+    color: rgb(var(--blue));
+}
+
+a:hover {
+    color: rgb(var(--blue));
+}
+
+p {
+    margin-bottom: 1em;
+}
+
+.prose p {
+    margin-bottom: 2em;
+}
+
+textarea {
+    width: 100%;
+    font-size: 16px;
+}
+
+input {
+    font-size: 16px;
+}
+
+table {
+    width: 100%;
+}
+
+img {
+    display: block;
+    margin-inline: auto;
+    max-width: 100%;
+    height: auto;
+}
+
+code {
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas,
+        "Liberation Mono", monospace;
+    /* Monospace glyphs look larger than the surrounding text at the same
+       font-size, so scale them down slightly to match visually. */
+    font-size: 0.9em;
+    padding: 2px 5px;
+    background-color: rgb(var(--gray-light));
+    border-radius: 2px;
+}
+
+pre {
+    padding: 1.5em;
+    border-radius: 8px;
+}
+
+pre > code {
+    all: unset;
+}
+
+blockquote {
+    border-left: 4px solid rgb(var(--blue));
+    padding: 0 0 0 20px;
+    margin: 0;
+    font-size: 1.333em;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid rgb(var(--gray-light));
+}
+
+@media (max-width: 720px) {
+    body {
+        font-size: 18px;
+    }
+
+    main {
+        padding: 1em;
+    }
+}
+
+.sr-only {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    position: absolute !important;
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+    /* IE6, IE7 - a 0 height clip, off to the bottom right of the visible 1px box */
+    clip: rect(1px 1px 1px 1px);
+    /* maybe deprecated but we need to support legacy browsers */
+    clip: rect(1px, 1px, 1px, 1px);
+    /* modern browsers, clip-path works inwards from each corner */
+    clip-path: inset(50%);
+    /* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
+    white-space: nowrap;
+}

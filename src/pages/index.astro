@@ -1,9 +1,18 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
+import justMe from "../content/images/just-me.webp";
 ---
 
 <Layout title="Home">
     <h1>Tahn Jandai</h1>
+    <Image width={720} height={500} src={justMe} alt="" />
+    <p>
+        Hello! Welcome to my portfolio. I enjoy all things GIS, remote sensing,
+        and earth science. This portfolio features my professional work and
+        experiences.
+    </p>
+    <h2>About Me</h2>
     <p>
         Hello! Welcome to my portfolio. I enjoy all things GIS, remote sensing,
         and earth science. This portfolio features my professional work and

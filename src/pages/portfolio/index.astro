@@ -12,27 +12,25 @@ const projects = (await getCollection("projects"))
 <Layout title="Portfolio">
     <h1>Portfolio</h1>
     <ul class="grid">
-        {
-            projects.map((project) => {
-                const image = heroImage(project.body);
-                return (
-                    <li>
-                        <a href={`/portfolio/${project.id}/`}>
-                            {image && (
-                                <Image
-                                    src={image}
-                                    alt=""
-                                    layout="none"
-                                    widths={[400, 800]}
-                                    sizes="(max-width: 640px) 100vw, 50vw"
-                                />
-                            )}
-                            <h2>{project.data.title}</h2>
-                        </a>
-                    </li>
-                );
-            })
-        }
+        {projects.map((project) => {
+            const image = heroImage(project.body);
+            return (
+                <li>
+                    <a href={`/portfolio/${project.id}/`}>
+                        {image && (
+                            <Image
+                                src={image}
+                                alt=""
+                                width={720}
+                                height={500}
+                                layout="none"
+                            />
+                        )}
+                        <h2>{project.data.title}</h2>
+                    </a>
+                </li>
+            );
+        })}
     </ul>
 </Layout>
 
@@ -53,8 +51,7 @@ const projects = (await getCollection("projects"))
     .grid :global(img) {
         display: block;
         width: 100%;
-        aspect-ratio: 4 / 3;
-        object-fit: cover;
+        height: auto;
     }
 
     .grid h2 {

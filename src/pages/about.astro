@@ -1,8 +1,11 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
+import meAndMom from "../content/images/me-and-mom.webp";
 ---
 
 <Layout title="About">
     <h1>About</h1>
+    <Image width={720} height={500} src={meAndMom} alt="" />
     <p>Write a short introduction here.</p>
 </Layout>

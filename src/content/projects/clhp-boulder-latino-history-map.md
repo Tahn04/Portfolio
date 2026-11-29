@@ -8,9 +8,8 @@ draft:
 # Chicano and Latino History Project: Boulder County Interactive Map
 
 **Team:** Benjamin Booker, Tahn Jandai, Kathryn Saunders | **Tool:** Mapbox
-
 ## Summary
-Recreated an interactive map of addresses tied to Latino heritage in Boulder County (Boulder, Longmont, Lafayette) using census data from 1916–1975. The map distinguishes people of Latino heritage, CU affiliates, and CU students.
+Recreated an interactive map of addresses tied to Latino heritage in Boulder County (Boulder, Longmont, Lafayette) using census data from 1916–1975. The map distinguishes people of Latino heritage, CU affiliates, and CU students. See the live map at https://latinohistoryproject.org/boulder/clhp-map
 
 ## Workflow
 1. **Explore:** Reviewed the source data and its GeoJSON structure (address, residents, roles, CU affiliation).
