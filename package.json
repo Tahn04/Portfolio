@@ -7,11 +7,17 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "prebuild": "npm run generate:topo",
     "build": "astro build",
+    "generate:topo": "node scripts/generate-topo.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
     "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "d3-contour": "^4.0.3",
+    "simplex-noise": "^4.0.3"
   }
 }

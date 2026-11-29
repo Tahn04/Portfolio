@@ -1,5 +1,6 @@
 # build output
 dist/
+/public/topo.svg
 # generated types
 .astro/
 

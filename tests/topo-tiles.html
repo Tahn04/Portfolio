@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Topographic background — 3 × 3 seam check</title>
+        <style>
+            body {
+                margin: 0;
+                background-color: #000;
+            }
+
+            /* Three tiles per axis at quarter scale so all four seams fit in view. */
+            .preview {
+                width: 1200px;
+                height: 1200px;
+                background-image: url("../public/topo.svg");
+                background-size: 400px 400px;
+                background-repeat: repeat;
+                background-attachment: scroll;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="preview" role="img" aria-label="Three by three repeats of the topographic SVG"></div>
+    </body>
+</html>
