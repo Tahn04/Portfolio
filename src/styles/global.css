@@ -6,6 +6,7 @@
     --surface: 34, 41, 57;
     --blue: 65, 108, 238;
     --frame: 21px;
+    --frame-radius: 9px;
     --content: 65rem;
 }
 
@@ -17,12 +18,20 @@
 
 html {
     position: relative;
+    background-color: rgb(var(--black));
+    background-image: url("../assets/blue_noise.png");
+    background-size: auto;
+    background-repeat: repeat;
 }
 
+/* The noise lives on the canvas; the body is an inset panel floating on top of
+   it, so the exposed --frame band reads as a border. Only the panel's inner
+   corners are rounded — the canvas edge stays square. */
 body {
-    margin: 0;
-    padding: var(--frame);
-    min-height: 100vh;
+    margin: var(--frame);
+    padding: 0;
+    min-height: calc(100vh - 2 * var(--frame));
+    border-radius: var(--frame-radius);
     display: flex;
     flex-direction: column;
     text-align: left;
@@ -33,52 +42,6 @@ body {
     font-family: "Lato", sans-serif;
     font-size: 20px;
     line-height: 1.7;
-}
-
-/* 21px tiled noise frame wrapping the document edges */
-html::before,
-html::after,
-body::before,
-body::after {
-    content: "";
-    position: absolute;
-    background-image: url("../assets/blue_noise.png");
-    background-size: auto;
-    background-repeat: no-repeat;
-    pointer-events: none;
-    z-index: 100;
-}
-
-body::before,
-body::after {
-    left: 0;
-    right: 0;
-    height: var(--frame);
-    background-repeat: repeat-x;
-}
-
-html::before,
-html::after {
-    top: 0;
-    bottom: 0;
-    width: var(--frame);
-    background-repeat: repeat-y;
-}
-
-body::before {
-    top: 0;
-}
-
-body::after {
-    bottom: 0;
-}
-
-html::before {
-    left: 0;
-}
-
-html::after {
-    right: 0;
 }
 
 main {
@@ -158,6 +121,22 @@ input {
 
 table {
     width: 100%;
+    border-collapse: collapse;
+    margin: 1.5em 0;
+    font-size: 0.9em;
+}
+
+th,
+td {
+    padding: 0.5em 0.85em;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid rgb(var(--surface));
+}
+
+thead th {
+    color: rgb(var(--heading));
+    border-bottom-color: rgb(var(--muted));
 }
 
 img {

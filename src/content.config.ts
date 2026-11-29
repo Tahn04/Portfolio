@@ -13,6 +13,10 @@ const projects = defineCollection({
             .boolean()
             .nullish()
             .transform((value) => value ?? false),
+        tags: z
+            .array(z.string())
+            .nullish()
+            .transform((value) => value ?? []),
     }),
 });
 

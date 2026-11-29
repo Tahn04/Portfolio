@@ -24,6 +24,3 @@ Recreated an interactive map of addresses tied to Latino heritage in Boulder Cou
 
 ## Tech
 Mapbox GL JS, GeoJSON, Python, geopy, historical map layers
-
-## Portfolio Assets to Add
-Screenshot/GIF of the map, link to the live map, a sample GeoJSON feature (anonymized if needed), and your specific contribution.

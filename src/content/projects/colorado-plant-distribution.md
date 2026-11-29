@@ -21,13 +21,16 @@ The data are presence-only iNaturalist observations. MaxEnt handles presence-onl
 - 80/20 train/test split.
 
 ## Results
-| Model | Presences | Absences | AUC | Correlation |
-|---|---|---|---|---|
-| 2020 | 58 | 100 | 0.966 | 0.839 |
-| 2021 | 91 | 100 | 0.953 | 0.758 |
+
+| Model | Presences | Absences | AUC   | Correlation |
+| ----- | --------- | -------- | ----- | ----------- |
+| 2020  | 58        | 100      | 0.966 | 0.839       |
+| 2021  | 91        | 100      | 0.953 | 0.758       |
 
 - Top contributors: BIO19 (precip. of coldest quarter), BIO17 (precip. of driest quarter), BIO5 (max temp of warmest month).
 - Projected habitat for 15, 16–35, and 36–55 years out under SSP126, SSP245 and SSP585.
+
+![](../images/colorado-plant-distribution-1795940249862.webp)
 
 ## What I Learned / Next Steps
 - Handling presence-only data, bioclimatic variables, and scenario-based projection.
@@ -35,6 +38,3 @@ The data are presence-only iNaturalist observations. MaxEnt handles presence-onl
 
 ## Tech
 R (dismo-style ModelEvaluation output), MaxEnt, WorldClim, iNaturalist, CMIP6 SSPs
-
-## Portfolio Assets to Add
-Species point map, 2020 vs 2021 suitability maps, variable contribution chart, future-scenario map panels.

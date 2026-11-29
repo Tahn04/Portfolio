@@ -10,7 +10,7 @@ draft: false
 **Region:** Texas High Plains | **Period:** Oct 2015 – Mar 2026 | **Type:** Capstone / final project
 
 ## Summary
-Playa lakes are ephemeral, closed-basin wetlands that recharge the Ogallala Aquifer and support migratory birds. Sentinel-2 only gives irregular observations (clouds, snow, ~5-day revisit), so I built a pipeline that fills the gaps and converts surface area to water volume for 66 playas.
+Playa lakes are ephemeral, closed-basin wetlands that recharge the Ogallala Aquifer and support migratory birds. Sentinel-2 only gives irregular observations (clouds, snow, ~5-day revisit), so I built a pipeline that fills the gaps and converts surface area to water volume for 66 playas. See the full report [here](https://docs.google.com/document/d/1KJSbQGnuuVmEX-Q7GV3dRUL5J5IEOz6X/edit?usp=sharing&ouid=115855830213979475460&rtpof=true&sd=true). 
 
 ## Problem
 Cloud and snow leave gaps in the time series (up to 47 days between valid observations). About 79% of observations are dry, so the data are strongly zero-inflated and a standard regression drifts toward zero.
@@ -39,9 +39,3 @@ Report, research poster (presented Apr 22, 2026), per-lake water-frequency raste
 
 ## Tech
 Python, Google Earth Engine, Colab, XGBoost, GridMET (HyRiver/PyGridMET), rasters, time-series feature engineering
-
-## Portfolio Assets to Add
-- Study-area / frequency map (Fig. 1)
-- Gap-filled time series for one lake (Finley 2023)
-- Predicted vs observed plot
-- Link to repo, poster PDF, and report
