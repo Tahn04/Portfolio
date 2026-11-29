@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import { heroImage } from "../../lib/projects";
+import { withBase } from "../../lib/paths";
 
 const projects = (await getCollection("projects"))
     .filter((project) => import.meta.env.DEV || !project.data.draft)
@@ -16,7 +17,7 @@ const projects = (await getCollection("projects"))
             const image = heroImage(project.body);
             return (
                 <li>
-                    <a href={`/portfolio/${project.id}/`}>
+                    <a href={withBase(`/portfolio/${project.id}/`)}>
                         {image && (
                             <Image
                                 src={image}

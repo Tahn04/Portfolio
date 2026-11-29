@@ -1,5 +1,7 @@
 ---
-const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
+import { withBase, withoutBase } from "../lib/paths";
+
+const path = withoutBase(Astro.url.pathname).replace(/\/+$/, "") || "/";
 
 const isActive = (href: string) =>
     href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`);
@@ -15,7 +17,7 @@ const links = [
     <nav>
         {links.map((link) => (
             <a
-                href={link.href}
+                href={withBase(link.href)}
                 aria-current={isActive(link.href) ? "page" : undefined}
             >
                 {link.label}
